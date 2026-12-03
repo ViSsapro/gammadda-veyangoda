@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Panel | {{ info.name }} ({{ info.english_name }})</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="staff-page-body" data-is-staff="{{ 'true' if is_staff else 'false' }}">
+
+    <header>
+        <a href="/" class="logo">
+            <i class="fa-solid fa-user-shield"></i> {{ info.name }} <span>STAFF PANEL</span>
+        </a>
+        <div class="header-actions" id="staffHeaderActions" style="display: none;">
+            <a href="/" target="_blank" class="btn-outline" style="padding: 7px 15px; font-size: 0.85rem;">View Website</a>
+            <button type="button" class="btn-logout" onclick="staffLogout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="staff-main">
+        <!-- Staff Login Card -->
+        <div id="staffLoginCard" class="staff-panel-card staff-login-card">
+            <h2><i class="fa-solid fa-lock"></i> Staff Login</h2>
+            <p class="muted-text" style="margin: 8px 0 20px;">ස්ටාෆ් සාමාජිකයින්ට පමණක් පිවිසිය හැක</p>
+
+            <form onsubmit="staffLogin(event)" class="modal-form">
+                <input type="text" id="staffUser" placeholder="Username" required>
+                <input type="password" id="staffPass" placeholder="Password" required>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p id="staffLoginError" class="error-msg"></p>
+        </div>
+
+        <!-- Staff Dashboard -->
+        <div id="staffDashboardCard" class="staff-panel-card" style="display: none;">
+            <div id="bookingNotificationBanner" class="booking-notif-banner" style="display: none;"></div>
+
+            <div class="staff-tabs">
+                <button type="button" class="staff-tab active" onclick="switchStaffTab('orders', this)">
+                    <i class="fa-solid fa-list-check"></i> Orders & Status
+                </button>
+                <button type="button" class="staff-tab" onclick="switchStaffTab('bookings', this)">
+                    <i class="fa-solid fa-calendar-check"></i> Table Bookings
+                    <span id="pendingBookingBadge" class="notif-badge" style="display: none;">0</span>
+                </button>
+                <button type="button" class="staff-tab" onclick="switchStaffTab('menu-manager', this)">
+                    <i class="fa-solid fa-utensils"></i> Add & Remove Menu Items
+                </button>
+            </div>
+
+            <!-- Tab 1: Orders -->
+            <div id="staffOrdersTab">
+                <div class="staff-actions-row">
+                    <h3>පාරිභෝගික ඕඩර්ස් (Live Status Control)</h3>
+                    <button type="button" class="btn-small" onclick="loadStaffOrders()">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+                <div id="staffOrdersList" class="staff-orders-list"></div>
+            </div>
+
+            <!-- Tab 2: Table Bookings (Approve / Decline) -->
+            <div id="staffBookingsTab" style="display: none;">
+                <div class="staff-actions-row">
+                    <h3>මේස වෙන්කරවා ගැනීම් (Approve / Decline)</h3>
+                    <button type="button" class="btn-small" onclick="loadStaffBookings()">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+                <div id="staffBookingsList" class="staff-orders-list"></div>
+            </div>
+
+            <!-- Tab 3: Add & Remove Menu Items -->
+            <div id="staffMenuTab" style="display: none;">
+                <div class="staff-menu-split">
+                    <div class="staff-subbox">
+                        <h3><i class="fa-solid fa-plus-circle"></i> අලුත් Item එකක් Add කරන්න</h3>
+                        <p class="muted-text" style="font-size: 0.88rem; margin-bottom: 14px;">
+                            ImgBB photo link එක, නම, මිල සහ විස්තරය දී Add කරන්න.
+                        </p>
+                        <form onsubmit="addMenuItem(event)" class="modal-form">
+                            <input type="text" id="newItemName" placeholder="අයිටම් එකේ නම" required>
+                            <input type="text" id="newItemPrice" placeholder="මිල (උදා: Rs. 1,250 හෝ 1250)" required>
+                            <select id="newItemCategory" required>
+                                <option value="main">ප්‍රධාන ආහාර (Main Dishes)</option>
+                                <option value="kottu">කොත්තු & රයිස්</option>
+                                <option value="drinks">බීම වර්ග (Beverages)</option>
+                            </select>
+                            <input type="url" id="newItemImage" placeholder="ImgBB Photo Link (https://i.ibb.co/...)" required>
+                            <textarea id="newItemDesc" rows="3" placeholder="අයිටම් එකේ විස්තරය..." required></textarea>
+                            <button type="submit" class="submit-btn">+ Add Item</button>
+                        </form>
+                        <p id="addItemFeedback" class="success-msg"></p>
+                    </div>
+
+                    <div class="staff-subbox">
+                        <div class="staff-actions-row">
+                            <h3><i class="fa-solid fa-boxes-stacked"></i> දැනට තියෙන Items</h3>
+                            <button type="button" class="btn-small" onclick="loadStaffMenu()">
+                                <i class="fa-solid fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                        <div id="staffMenuList" class="staff-menu-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

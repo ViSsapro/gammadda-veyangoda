@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ info.name }} ({{ info.english_name }}) | Traditional & Modern Sri Lankan Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-utensils"></i> {{ info.name }} <span>{{ info.english_name }}</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">මුල් පිටුව</a></li>
+                <li><a href="#about">අප ගැන</a></li>
+                <li><a href="#menu">ආහාර වට්ටෝරුව</a></li>
+                <li><a href="#track">ඕඩර් තත්ත්වය</a></li>
+                <li><a href="#booking">වෙන්කරවා ගැනීම්</a></li>
+            </ul>
+        </nav>
+        <a href="#booking" class="btn-reserve">Book a Table</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>{{ info.name }} (Gammadda)</h1>
+        <h2>අපේකම පිරුණු නියම ගැමි රසය</h2>
+        <p>නැවුම් කුළුබඩු සහ දේශීය අමුද්‍රව්‍ය යොදාගෙන, ආදරයෙන් පිළියෙළ කරන සාම්ප්‍රදායික සහ නවීන ආහාර වේලක රස විඳින්න අදම පැමිණෙන්න.</p>
+        <div class="hero-btns">
+            <a href="#menu" class="btn-reserve hero-btn-pad">ආහාර වට්ටෝරුව බලන්න</a>
+            <a href="#track" class="btn-outline">මගේ ඕඩරය බලන්න</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h2>ගම්මැද්ද අපේ කතාව</h2>
+            <p>සාම්ප්‍රදායික ශ්‍රී ලාංකික ආගන්තුක සත්කාරය</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="Gammadda Restaurant">
+            </div>
+            <div class="about-content">
+                <h3>ගමේ සුවඳත් එක්ක රසවත් ආහාර වේලක්</h3>
+                <p>"ගම්මැද්ද" අවන්හල ආරම්භ කළේ කාර්යබහුල ජීවිතයෙන් මිදී, නිස්කලංක පරිසරයක සිට පිරිසිදු, ගුණාත්මක සහ නියම ගැමි රසයෙන් යුත් ආහාර වේලක් ඔබට ලබා දීමේ අරමුණින්.</p>
+                <p>මැටි වළං වල පිසින ලද රසවත් ව්‍යංජනවල සිට නවීන පන්නයේ විශේෂ ආහාර දක්වා සියල්ල එකම වහලක් යටින් අපි ඔබට පිරිනමන්නෙමු.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>100% නැවුම් අමුද්‍රව්‍ය</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-fire-burner"></i>
+                        <span>සාම්ප්‍රදායික ඉවුම් පිහුම්</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <span>ඉක්මන් Delivery සේවාව</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>පවුලේ සැමට නිදහස් පරිසරය</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-title">
+            <h2>අපේ විශේෂ ආහාර වට්ටෝරුව</h2>
+            <p>ඔබ කැමතිම ආහාර වේල තෝරාගෙන වෙබ්සයිට් එකෙන්ම කෙලින්ම ඇණවුම් කරන්න</p>
+        </div>
+
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filterMenu('all', this)">සියල්ල (All)</button>
+            <button class="filter-btn" onclick="filterMenu('main', this)">ප්‍රධාන ආහාර (Main Dishes)</button>
+            <button class="filter-btn" onclick="filterMenu('kottu', this)">කොත්තු & රයිස්</button>
+            <button class="filter-btn" onclick="filterMenu('drinks', this)">බීම වර්ග (Beverages)</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            {% for item in menu %}
+            <div class="menu-card" data-category="{{ item.category }}">
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4>{{ item.name }}</h4>
+                        <span class="price">{{ item.price }}</span>
+                    </div>
+                    <p>{{ item.description }}</p>
+                    <button type="button" class="order-btn" onclick="openOrderModal('{{ item.name }}', '{{ item.price }}')">
+                        <i class="fa-solid fa-bag-shopping"></i> Order Now
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Order Status Tracker Section -->
+    <section id="track">
+        <div class="section-title">
+            <h2>ඔබගේ ඕඩරයේ තත්ත්වය බලන්න (Track Order)</h2>
+            <p>ඕඩර් කළ පසු ලැබුණු Order ID එක (උදා: GM12345) හෝ දුරකථන අංකය ඇතුළත් කරන්න</p>
+        </div>
+
+        <div class="tracker-box">
+            <form class="tracker-form" onsubmit="trackOrder(event)">
+                <input type="text" id="trackInput" placeholder="Order ID (GMxxxxx) හෝ Phone Number..." required>
+                <button type="submit" class="submit-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Track Status
+                </button>
+            </form>
+            <div id="trackResult" class="track-result"></div>
+        </div>
+    </section>
+
+    <!-- Booking & Contact Section -->
+    <section id="booking">
+        <div class="section-title">
+            <h2>මේසයක් වෙන්කරවා ගන්න & අපව අමතන්න</h2>
+            <p>විශේෂ උත්සව සහ පවුලේ හමුවීම් සඳහා කලින් වෙන්කරවා ගන්න</p>
+        </div>
+
+        <div class="booking-container">
+            <div class="contact-details">
+                <h3>අපගේ තොරතුරු</h3>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>ලිපිනය:</strong>
+                        <p class="muted-text">{{ info.address }}</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>දුරකථන අංකය:</strong>
+                        <p class="muted-text">{{ info.phone }}</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong>විවෘතව තබන වේලාවන්:</strong>
+                        <p class="muted-text">{{ info.hours }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <form onsubmit="sendBooking(event)">
+                    <input type="text" id="custName" placeholder="ඔබේ නම (Your Name)" required>
+                    <input type="tel" id="custPhone" placeholder="දුරකථන අංකය (Phone Number)" required>
+                    <input type="date" id="bookDate" required>
+                    <select id="guestCount" required>
+                        <option value="">පැමිණෙන පිරිස (Number of Guests)</option>
+                        <option value="2 දෙනෙක් (2 Persons)">2 දෙනෙක් (2 Persons)</option>
+                        <option value="4 දෙනෙක් (4 Persons)">4 දෙනෙක් (4 Persons)</option>
+                        <option value="6 දෙනෙක් (6 Persons)">6 දෙනෙක් (6 Persons)</option>
+                        <option value="පවුලේ පිරිසක් (Family Group)">පවුලේ පිරිසක් (Family Group)</option>
+                    </select>
+                    <textarea id="specialNote" rows="3" placeholder="විශේෂ ඉල්ලීම් ඇත්නම් සඳහන් කරන්න..."></textarea>
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-calendar-check"></i> වෙන්කරවා ගැනීම තහවුරු කරන්න
+                    </button>
+                </form>
+                <div id="bookingFeedback" class="order-confirm"></div>
+
+                <div class="booking-track-box">
+                    <p class="muted-text" style="font-size:0.88rem; margin-bottom:8px;">
+                        Booking තත්ත්වය බලන්න (Booking ID / Phone):
+                    </p>
+                    <form class="tracker-form" onsubmit="trackBooking(event)">
+                        <input type="text" id="bookingTrackInput" placeholder="BKxxxxx හෝ Phone Number..." required>
+                        <button type="submit" class="btn-small">Check Booking</button>
+                    </form>
+                    <div id="bookingTrackResult" style="margin-top:12px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-solid fa-utensils"></i></a>
+        </div>
+        <p>&copy; 2026 {{ info.name }} ({{ info.english_name }}) Restaurant. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <!-- Customer Order Modal -->
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeOrderModal()">&times;</button>
+            <h3><i class="fa-solid fa-bag-shopping"></i> ඕඩරය සම්පූර්ණ කරන්න</h3>
+            <p class="modal-subtitle" id="orderItemSummary"></p>
+
+            <form onsubmit="submitCustomerOrder(event)" class="modal-form">
+                <input type="text" id="orderCustName" placeholder="ඔබේ නම (Your Name)" required>
+                <input type="tel" id="orderCustPhone" placeholder="දුරකථන අංකය (Phone Number)" required>
+                <input type="text" id="orderCustAddress" placeholder="Delivery ලිපිනය (Delivery Address)" required>
+                <input type="number" id="orderQty" min="1" value="1" placeholder="ප්‍රමාණය (Quantity)" required>
+                <textarea id="orderNote" rows="2" placeholder="විශේෂ සටහන් (උදා: මිරිස් අඩුවෙන්)..."></textarea>
+                <button type="submit" class="submit-btn">ඕඩරය Place කරන්න</button>
+            </form>
+            <div id="orderConfirmation" class="order-confirm"></div>
+        </div>
+    </div>
+
+    <!-- External JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
