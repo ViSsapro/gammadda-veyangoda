@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+data.json
+blocked_ips.json
+*.db
+instance/
+.pytest_cache/
